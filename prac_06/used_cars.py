@@ -6,3 +6,8 @@ def main():
     my_car.drive(30)
     print(f"Car has fuel: {my_car.fuel}")
     print(f"Car has odometer: {my_car._odometer}")
+
+    limo = Car(100, name="Luxury Limo")
+    limo.add_fuel(20)
+    print(f"Limo fuel: {limo.fuel}")
+    limo.drive(115)
