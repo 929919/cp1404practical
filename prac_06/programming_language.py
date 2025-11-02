@@ -1,7 +1,6 @@
 """CP1404 Intermediate Exercises - Programming Language class.
 Estimated time: 30 minutes
 Actual time: 30 minutes
-Start time: 10:00 AM, March 11, 2025
 """
 
 
@@ -25,7 +24,6 @@ class ProgrammingLanguage:
         """Return True if the language is dynamically typed, False otherwise."""
         return self.typing == "Dynamic"
 
-
     def __str__(self):
-         """Return a string representation of the ProgrammingLanguage."""
-         return f"{self.name}, {self.typing} Typing, Reflection={self.reflection}, First appeared in {self.year}"
+        """Return a string representation of the ProgrammingLanguage."""
+        return f"{self.name}, {self.typing} Typing, Reflection={self.reflection}, First appeared in {self.year}"
