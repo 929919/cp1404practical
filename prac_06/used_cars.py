@@ -11,3 +11,9 @@ def main():
     limo.add_fuel(20)
     print(f"Limo fuel: {limo.fuel}")
     limo.drive(115)
+
+    print(my_car)
+    print(limo)
+
+if __name__ == "__main__":
+    main()
