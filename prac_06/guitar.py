@@ -26,3 +26,6 @@ class Guitar:
         """Return the age of the guitar in years (as of 2025)."""
         return 2025 - self.year
 
+    def is_vintage(self):
+        """Return True if the guitar is 50 or more years old, False otherwise."""
+        return self.get_age() >= 50
