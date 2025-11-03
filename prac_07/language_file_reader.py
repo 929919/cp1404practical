@@ -39,3 +39,15 @@ def main():
 
 
 main()
+
+def using_csv():
+    """Language file reader version using the csv module."""
+    in_file = open('languages.csv', 'r', newline='')
+    in_file.readline()
+    reader = csv.reader(in_file)  # use default dialect, Excel
+    for row in reader:
+        print(row)
+    in_file.close()
+
+
+
