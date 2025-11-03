@@ -40,6 +40,7 @@ def main():
 
 main()
 
+
 def using_csv():
     """Language file reader version using the csv module."""
     in_file = open('languages.csv', 'r', newline='')
@@ -49,6 +50,8 @@ def using_csv():
         print(row)
     in_file.close()
 
+
+# using_csv()
 
 
 def using_namedtuple():
