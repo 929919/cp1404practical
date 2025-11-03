@@ -51,3 +51,18 @@ def using_csv():
 
 
 
+def using_namedtuple():
+    """Language file reader version using a named tuple."""
+    in_file = open('languages.csv', 'r', newline='')
+    file_field_names = in_file.readline().strip().split(',')
+    print(file_field_names)
+    Language = namedtuple('Language', 'name, typing, reflection, year, pointer_arithmetic')
+    reader = csv.reader(in_file)  # use default dialect, Excel
+
+    for row in reader:
+        language = Language._make(row)
+        print(repr(language))
+    in_file.close()
+
+
+# using_namedtuple()
