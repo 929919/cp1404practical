@@ -14,3 +14,8 @@ class ProgrammingLanguage:
         self.reflection = reflection
         self.year = year
         self.pointer_arithmetic = pointer_arithmetic
+
+    def __str__(self):
+        """Return string representation of a ProgrammingLanguage."""
+        return (f"{self.name}, {self.typing} Typing, Reflection={self.reflection}, "
+                f"Pointer Arithmetic={self.pointer_arithmetic}, First appeared in {self.year}")
