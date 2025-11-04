@@ -27,3 +27,8 @@ class Project:
             self.completion_percentage = int(new_percentage)
         if new_priority:
             self.priority = int(new_priority)
+
+    @staticmethod
+    def sort_by_priority(project):
+        return project.priority
+
