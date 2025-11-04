@@ -17,3 +17,12 @@ def main():
 
     add_guitars(guitars)
     save_guitars(guitars)
+
+def load_guitars():
+    """Load guitars from a CSV file and return a list of Guitar objects."""
+    guitars = []
+    with open(FILENAME, "r") as file:
+        for line in file:
+            name, year, cost = line.strip().split(",")
+            guitars.append(Guitar(name, int(year), float(cost)))
+    return guitars
