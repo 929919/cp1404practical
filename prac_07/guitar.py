@@ -18,3 +18,6 @@ class Guitar:
         """Determine if a guitar is vintage (50+ years old)."""
         return datetime.now().year - self.year >= 50
 
+    def __lt__(self, other):
+        """Compare guitars by year for sorting."""
+        return self.year < other.year
