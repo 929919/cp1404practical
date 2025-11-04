@@ -47,3 +47,10 @@ def add_guitars(guitars):
         cost = float(input("Cost: $"))
         guitars.append(Guitar(name, year, cost))
         name = input("Guitar name: ")
+
+def save_guitars(guitars):
+    """Save all guitars to the CSV file."""
+    with open(FILENAME, "w") as file:
+        for guitar in guitars:
+            file.write(f"{guitar.name},{guitar.year},{guitar.cost}\n")
+    print("\nGuitars saved to file.")
