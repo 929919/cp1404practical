@@ -21,3 +21,13 @@ def load_projects(filename):
             project = Project.from_string(line)
             projects.append(project)
     return projects
+
+def save_projects(filename, projects):
+    """Save all projects to a file."""
+    with open(filename, 'w') as file:
+        file.write("Name\tStart Date\tPriority\tCost Estimate\tCompletion Percentage\n")
+        for project in projects:
+            file.write(
+                f"{project.name}\t{project.start_date.strftime('%d/%m/%Y')}\t"
+                f"{project.priority}\t{project.cost_estimate}\t{project.completion_percentage}\n"
+            )
