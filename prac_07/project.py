@@ -12,3 +12,9 @@ class Project:
         return (f"{self.name}, start: {self.start_date.strftime('%d/%m/%Y')}, "
                 f"priority {self.priority}, estimate: ${self.cost_estimate:.2f}, "
                 f"completion: {self.completion_percentage}%")
+
+    @classmethod
+    def from_string(cls, project_str):
+        name, start_date, priority, cost_estimate, completion_percentage = project_str.strip().split("\t")
+        return cls(name, start_date, priority, cost_estimate, completion_percentage)
+
