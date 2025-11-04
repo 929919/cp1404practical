@@ -18,6 +18,7 @@ def main():
     add_guitars(guitars)
     save_guitars(guitars)
 
+
 def load_guitars():
     """Load guitars from a CSV file and return a list of Guitar objects."""
     guitars = []
@@ -26,6 +27,7 @@ def load_guitars():
             name, year, cost = line.strip().split(",")
             guitars.append(Guitar(name, int(year), float(cost)))
     return guitars
+
 
 def display_guitars(guitars):
     """Display all guitars in the list."""
@@ -36,6 +38,7 @@ def display_guitars(guitars):
             f"Guitar {i}: {guitar.name:>20} ({guitar.year}), "
             f"worth ${guitar.cost:10,.2f}{vintage_string}"
         )
+
 
 def add_guitars(guitars):
     """Allow user to add new guitars."""
@@ -48,9 +51,14 @@ def add_guitars(guitars):
         guitars.append(Guitar(name, year, cost))
         name = input("Guitar name: ")
 
+
 def save_guitars(guitars):
     """Save all guitars to the CSV file."""
     with open(FILENAME, "w") as file:
         for guitar in guitars:
             file.write(f"{guitar.name},{guitar.year},{guitar.cost}\n")
     print("\nGuitars saved to file.")
+
+
+if __name__ == "__main__":
+    main()
