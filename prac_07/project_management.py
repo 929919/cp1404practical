@@ -55,3 +55,18 @@ def filter_projects_by_date(projects, filter_date):
 
     for project in filtered_projects:
         print(f"{project}")
+
+
+def add_new_project(projects):
+    """Prompt user to add a new project."""
+    print("Let's add a new project")
+
+    name = input("Name: ")
+    start_date_str = input("Start date (dd/mm/yyyy): ")
+    start_date = datetime.datetime.strptime(start_date_str, "%d/%m/%Y").date()
+    priority = int(input("Priority: "))
+    cost_estimate = float(input("Cost estimate: $"))
+    completion_percentage = int(input("Percent complete: "))
+
+    new_project = Project(name, start_date, priority, cost_estimate, completion_percentage)
+    projects.append(new_project)
