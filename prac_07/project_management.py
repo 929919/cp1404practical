@@ -84,3 +84,48 @@ def update_project(projects):
 
     new_priority = input(f"New Priority (current: {project.priority}): ")
     project.priority = int(new_priority) if new_priority else project.priority
+
+def main():
+    """Main function with menu for project management."""
+    filename = 'projects.txt'
+    projects = load_projects(filename)
+
+    running = True
+    while running:
+        print(
+            "\n- (L)oad projects\n- (S)ave projects\n- (D)isplay projects\n- (F)ilter projects by date"
+            "\n- (A)dd new project\n- (U)pdate project\n- (Q)uit"
+        )
+        choice = input(">>> ").strip().lower()
+
+        if choice == 'l':
+            filename = input("Enter filename to load projects from: ")
+            projects = load_projects(filename)
+
+        elif choice == 's':
+            filename = input("Enter filename to save projects to: ")
+            save_projects(filename, projects)
+
+        elif choice == 'd':
+            display_projects(projects)
+
+        elif choice == 'f':
+            filter_date = input("Show projects that start after date (dd/mm/yyyy): ")
+            filter_projects_by_date(projects, filter_date)
+
+        elif choice == 'a':
+            add_new_project(projects)
+
+        elif choice == 'u':
+            update_project(projects)
+
+        elif choice == 'q':
+            save_choice = input("Would you like to save to projects.txt? (y/n): ")
+            if save_choice.lower() == 'y':
+                save_projects(filename, projects)
+            print("Thank you for using custom-built project management software.")
+            running = False
+
+
+if __name__ == "__main__":
+    main()
