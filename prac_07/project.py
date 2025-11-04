@@ -18,3 +18,5 @@ class Project:
         name, start_date, priority, cost_estimate, completion_percentage = project_str.strip().split("\t")
         return cls(name, start_date, priority, cost_estimate, completion_percentage)
 
+    def is_completed(self):
+        return self.completion_percentage == 100
