@@ -31,3 +31,18 @@ def save_projects(filename, projects):
                 f"{project.name}\t{project.start_date.strftime('%d/%m/%Y')}\t"
                 f"{project.priority}\t{project.cost_estimate}\t{project.completion_percentage}\n"
             )
+
+def display_projects(projects):
+    """Display incomplete and completed projects sorted by priority."""
+    incomplete = [p for p in projects if not p.is_completed()]
+    completed = [p for p in projects if p.is_completed()]
+
+    print("Incomplete projects:")
+    incomplete.sort(key=Project.sort_by_priority)
+    for project in incomplete:
+        print(f"  {project}")
+
+    print("Completed projects:")
+    completed.sort(key=Project.sort_by_priority)
+    for project in completed:
+        print(f"  {project}")
