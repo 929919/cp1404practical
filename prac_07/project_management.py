@@ -70,3 +70,17 @@ def add_new_project(projects):
 
     new_project = Project(name, start_date, priority, cost_estimate, completion_percentage)
     projects.append(new_project)
+
+def update_project(projects):
+    """Update completion percentage and priority for a selected project."""
+    for index, project in enumerate(projects):
+        print(f"{index} {project}")
+
+    project_choice = int(input("Project choice: "))
+    project = projects[project_choice]
+
+    new_percentage = input(f"New Percentage (current: {project.completion_percentage}): ")
+    project.completion_percentage = int(new_percentage) if new_percentage else project.completion_percentage
+
+    new_priority = input(f"New Priority (current: {project.priority}): ")
+    project.priority = int(new_priority) if new_priority else project.priority
