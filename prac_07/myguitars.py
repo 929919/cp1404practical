@@ -36,3 +36,14 @@ def display_guitars(guitars):
             f"Guitar {i}: {guitar.name:>20} ({guitar.year}), "
             f"worth ${guitar.cost:10,.2f}{vintage_string}"
         )
+
+def add_guitars(guitars):
+    """Allow user to add new guitars."""
+    print("\nAdd new guitars (leave name empty to finish):")
+
+    name = input("Guitar name: ")
+    while name != "":
+        year = int(input("Year: "))
+        cost = float(input("Cost: $"))
+        guitars.append(Guitar(name, year, cost))
+        name = input("Guitar name: ")
