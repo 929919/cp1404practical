@@ -46,3 +46,12 @@ def display_projects(projects):
     completed.sort(key=Project.sort_by_priority)
     for project in completed:
         print(f"  {project}")
+
+def filter_projects_by_date(projects, filter_date):
+    """Display projects starting after the given date, sorted by start date."""
+    date_obj = datetime.datetime.strptime(filter_date, "%d/%m/%Y").date()
+    filtered_projects = [p for p in projects if p.start_date > date_obj]
+    filtered_projects.sort(key=lambda p: p.start_date)
+
+    for project in filtered_projects:
+        print(f"{project}")
