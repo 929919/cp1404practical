@@ -1,6 +1,8 @@
 class Guitar:
     """Represent a Guitar object."""
 
+    from datetime import datetime
+
     def __init__(self, name, year, cost):
         """Initialize a Guitar instance."""
         self.name = name
@@ -11,4 +13,8 @@ class Guitar:
         """Return string representation of a Guitar."""
         return f"{self.name} ({self.year}) - ${self.cost:,.2f}"
 
+
+    def is_vintage(self):
+        """Determine if a guitar is vintage (50+ years old)."""
+        return datetime.now().year - self.year >= 50
 
