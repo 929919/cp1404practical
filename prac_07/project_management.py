@@ -6,3 +6,18 @@ Estimated time: 90 minutes
 import os
 import datetime
 from project import Project
+
+
+def load_projects(filename):
+    """Load projects from a file and return a list of Project objects."""
+    projects = []
+    if not os.path.exists(filename):
+        print(f"Error: The file {filename} does not exist.")
+        return projects
+
+    with open(filename, 'r') as file:
+        file.readline()  # skip header
+        for line in file:
+            project = Project.from_string(line)
+            projects.append(project)
+    return projects
