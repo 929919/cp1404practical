@@ -20,3 +20,10 @@ class Project:
 
     def is_completed(self):
         return self.completion_percentage == 100
+
+    def update(self, new_percentage="", new_priority=""):
+        """Update the project's completion percentage and/or priority."""
+        if new_percentage:
+            self.completion_percentage = int(new_percentage)
+        if new_priority:
+            self.priority = int(new_priority)
