@@ -1,0 +1,10 @@
+from prac_09.taxi import Taxi  # Importing Taxi class from your module
+
+class SilverServiceTaxi(Taxi):
+    """Specialised version of a Taxi that includes a 'fanciness' multiplier and flagfall."""
+    def __init__(self, name, fuel, fanciness):
+        """Initialise a SilverServiceTaxi instance."""
+        super().__init__(name, fuel)
+        self.fanciness = fanciness
+        self.price_per_km *= self.fanciness
+        self.flagfall = 4.50
