@@ -13,3 +13,7 @@ class SilverServiceTaxi(Taxi):
         """Return the fare for the SilverServiceTaxi trip, including flagfall."""
         fare = super().get_fare()
         return fare + self.flagfall
+
+    def __str__(self):
+        """Return a string representation of the SilverServiceTaxi with flagfall."""
+        return f"{super().__str__()} plus flagfall of ${self.flagfall:.2f}"
