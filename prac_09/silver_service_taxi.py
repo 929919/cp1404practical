@@ -8,3 +8,8 @@ class SilverServiceTaxi(Taxi):
         self.fanciness = fanciness
         self.price_per_km *= self.fanciness
         self.flagfall = 4.50
+
+    def get_fare(self):
+        """Return the fare for the SilverServiceTaxi trip, including flagfall."""
+        fare = super().get_fare()
+        return fare + self.flagfall
