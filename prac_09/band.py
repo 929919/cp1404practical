@@ -19,3 +19,9 @@ class Band:
     def add(self, musician):
         """Add a musician to the band."""
         self.musicians.append(musician)
+
+    def play(self):
+        """Make each musician play their first instrument (or say they need one)."""
+        for musician in self.musicians:
+            print(musician.play())
+
