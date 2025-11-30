@@ -16,6 +16,7 @@ def repeat_string(s, n):
     """
     return " ".join([s] * n)
 
+
 def is_long_word(word, length=5):
     """
     Determine if the word is as long or longer than the length passed in
@@ -27,6 +28,7 @@ def is_long_word(word, length=5):
     True
     """
     return len(word) >= length
+
 
 def format_phrase(phrase):
     """
@@ -43,6 +45,7 @@ def format_phrase(phrase):
         phrase += '.'
     return phrase
 
+
 def run_tests():
     """Run the tests on the functions."""
     # Test repeat_string
@@ -58,3 +61,8 @@ def run_tests():
     assert car_default.fuel == 0, "Car default fuel incorrect"
     car_custom = Car(fuel=10)
     assert car_custom.fuel == 10, "Car custom fuel incorrect"
+
+
+if __name__ == "__main__":
+    run_tests()
+    doctest.testmod()
