@@ -4,7 +4,7 @@ app = Flask(__name__)
 
 @app.route('/')
 def hello_world():
-    return "<h1>Hello World :)</h1>"
+    return "<h1>Hello World :) - That's my app</h1>"
 
 @app.route('/greet')
 @app.route('/greet/<name>')
