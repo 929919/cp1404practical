@@ -42,3 +42,19 @@ def format_phrase(phrase):
     if not phrase.endswith('.'):
         phrase += '.'
     return phrase
+
+def run_tests():
+    """Run the tests on the functions."""
+    # Test repeat_string
+    assert repeat_string("Python", 1) == "Python"
+    assert repeat_string("hi", 2) == "hi hi"
+
+    # Test Car's odometer
+    car = Car()
+    assert car._odometer == 0, "Car does not set odometer correctly"
+
+    # Test Car's fuel (default and passed-in)
+    car_default = Car()
+    assert car_default.fuel == 0, "Car default fuel incorrect"
+    car_custom = Car(fuel=10)
+    assert car_custom.fuel == 10, "Car custom fuel incorrect"
