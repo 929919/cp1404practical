@@ -27,3 +27,18 @@ def is_long_word(word, length=5):
     True
     """
     return len(word) >= length
+
+def format_phrase(phrase):
+    """
+    Format a phrase as a sentence: capitalized and ending with a single full stop.
+    >>> format_phrase("hello")
+    'Hello.'
+    >>> format_phrase("It is an ex parrot.")
+    'It is an ex parrot.'
+    >>> format_phrase("this is fun")
+    'This is fun.'
+    """
+    phrase = phrase.strip().capitalize()
+    if not phrase.endswith('.'):
+        phrase += '.'
+    return phrase
